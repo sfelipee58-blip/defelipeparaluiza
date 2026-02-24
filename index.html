@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Uma coisinha fofa pra você 💗</title>
+
+<style>
+:root{
+--bg1:#fff7fb;
+--bg2:#f6f0ff;
+--pink:#ff6fb5;
+--lilac:#b89bff;
+--text:#2b2433;
+--muted:#6b5f7a;
+--shadow: 0 18px 50px rgba(36, 18, 54, .12);
+--shadow2: 0 10px 28px rgba(36, 18, 54, .10);
+--radius: 22px;
+}
+
+*{box-sizing:border-box;}
+body{
+margin:0;
+font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+color:var(--text);
+background:linear-gradient(135deg,var(--bg1),var(--bg2));
+overflow-x:hidden;
+}
+
+.container{
+width:min(1000px,92vw);
+margin:auto;
+padding:30px 0 80px;
+}
+
+section{
+background:#ffffffcc;
+border-radius:var(--radius);
+padding:24px;
+margin-bottom:20px;
+box-shadow:var(--shadow);
+}
+
+h1,h2{margin-top:0}
+
+.btn{
+border:0;
+padding:12px 18px;
+border-radius:999px;
+cursor:pointer;
+font-weight:700;
+}
+
+.btn.primary{
+background:linear-gradient(135deg,#ff6fb5,#b89bff);
+color:white;
+}
+
+.btn.ghost{
+background:white;
+border:1px solid #ddd;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+padding:16px;
+border-radius:16px;
+box-shadow:var(--shadow2);
+}
+
+.answer{
+margin-top:14px;
+padding:14px;
+background:#fff6e7;
+border-radius:12px;
+}
+
+footer{
+text-align:center;
+font-size:12px;
+color:var(--muted);
+margin-top:30px;
+}
+
+/* Modal */
+.modal-backdrop{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.4);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:50;
+}
+
+.modal-backdrop.open{display:flex;}
+
+.modal{
+background:white;
+padding:24px;
+border-radius:20px;
+width:min(400px,90vw);
+}
+
+.confetti{
+position:absolute;
+top:-20px;
+font-size:18px;
+animation:fall 2s linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section>
+<h1>Oi, eu fiz isso pra você 💗</h1>
+<p>Porque você tem sido um motivo bom nos meus dias.</p>
+<button class="btn primary" id="startBtn">Começar ✨</button>
+</section>
+
+<section id="special">
+<h2>Por que você é especial ✨</h2>
+<div class="grid">
+<div class="card">Você deixa tudo mais leve.</div>
+<div class="card">Seu sorriso muda o clima.</div>
+<div class="card">Gosto do seu jeito.</div>
+<div class="card">Você fez sentido na minha vida.</div>
+</div>
+</section>
+
+<section>
+<h2>Mini perguntinha 😳</h2>
+<p>De 0 a 10, o quanto você acha que eu gosto de você?</p>
+<input type="range" id="range" min="0" max="10" value="10">
+<button class="btn ghost" id="checkBtn">Ver resposta 💘</button>
+<div class="answer" id="answer">Dica: é mais do que parece 😅</div>
+</section>
+
+<section>
+<h2>Uma mensagem pra você 💌</h2>
+<p>
+Eu não sei quando você deixou de ser só alguém que eu estava conhecendo
+e virou alguém que eu quero ter por perto.
+Eu não quero pressa, quero verdade.
+Mas eu quero você.
+</p>
+</section>
+
+<section id="cta">
+<h2>Última coisinha 😳</h2>
+<button class="btn primary" id="openModal">Abrir pergunta 💗</button>
+
+<div class="answer" id="finalMsg" style="display:none;">
+Obrigado por ler até aqui. Você é muito especial pra mim 💗
+</div>
+</section>
+
+<footer>
+Feito com carinho por Felipe 💗
+</footer>
+
+</div>
+
+<!-- 🎵 MÚSICA -->
+<audio id="bgMusic" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal">
+<h3>Você topa viajar esse mundo comigo? 💗</h3>
+<button class="btn primary" id="yesBtn">Eu topo ✨</button>
+</div>
+</div>
+
+<script>
+function rand(min,max){return Math.random()*(max-min)+min;}
+
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.2; // volume suave
+
+const startBtn=document.getElementById("startBtn");
+const range=document.getElementById("range");
+const answer=document.getElementById("answer");
+const checkBtn=document.getElementById("checkBtn");
+
+startBtn.addEventListener("click",()=>{
+if(bgMusic.paused){
+bgMusic.play().catch(()=>{});
+}
+});
+
+checkBtn.addEventListener("click",()=>{
+if(Number(range.value)===10){
+answer.textContent="Acertou, e muitão 😅💘";
+}else{
+answer.textContent="Boa tentativa… mas é mais do que isso 💗";
+}
+});
+
+const modalBackdrop=document.getElementById("modalBackdrop");
+const openModal=document.getElementById("openModal");
+const yesBtn=document.getElementById("yesBtn");
+const finalMsg=document.getElementById("finalMsg");
+
+openModal.addEventListener("click",()=>{
+modalBackdrop.classList.add("open");
+if(bgMusic.paused){
+bgMusic.play().catch(()=>{});
+}
+});
+
+modalBackdrop.addEventListener("click",(e)=>{
+if(e.target===modalBackdrop){
+modalBackdrop.classList.remove("open");
+}
+});
+
+function burst(){
+for(let i=0;i<25;i++){
+const el=document.createElement("div");
+el.className="confetti";
+el.textContent=["💗","💖","✨","💞"][Math.floor(Math.random()*4)];
+el.style.left=rand(0,100)+"vw";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),2000);
+}
+}
+
+yesBtn.addEventListener("click",()=>{
+modalBackdrop.classList.remove("open");
+burst();
+finalMsg.style.display="block";
+finalMsg.innerHTML="Linda 💗";
+});
+</script>
+
+</body>
+</html>
